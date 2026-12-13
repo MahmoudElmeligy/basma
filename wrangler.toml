@@ -1,0 +1,23 @@
+name = "basma"
+main = "src/worker.js"
+compatibility_date = "2025-09-01"
+workers_dev = true
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+not_found_handling = "none"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "basma-db"
+database_id = "1ecb612a-4fdc-47a9-a771-72118dc4f78a"
+
+[vars]
+SITE_NAME = "بَصْمة"
+
+# Text loader so the worker can run the very SQL files the repo ships.
+[[rules]]
+type = "Text"
+globs = ["**/*.sql"]
+fallthrough = true

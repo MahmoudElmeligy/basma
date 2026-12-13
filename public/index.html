@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بَصْمة — هوية نشاطك في دقيقة</title>
+<meta name="description" content="اكتب اسم نشاطك ونوعه، وتطلع لك هوية جاهزة: لوجو من حروف اسمك، ألوان وخط، وصفحة على لينك تبعته لناسك.">
+<meta property="og:title" content="بَصْمة — هوية نشاطك في دقيقة">
+<meta property="og:description" content="لوجو من حروف اسمك، ألوان وخط، وصفحة جاهزة على لينك. مجانًا.">
+<meta property="og:type" content="website">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/fonts.css">
+<link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="shell top-in">
+    <a class="brand" href="/">
+      <img src="/img/basma-mark.svg" alt="" width="34" height="34">
+      <span><b>بَصْمة</b><span>هوية النشاط الصغير</span></span>
+    </a>
+    <a class="wa-link" id="waTop" href="#" target="_blank" rel="noopener">كلّمني واتساب</a>
+  </div>
+</header>
+
+<main class="shell">
+  <section class="intro">
+    <h1>اكتب اسم نشاطك، وخُد هوية جاهزة.</h1>
+    <p>لوجو مبني على حروف اسمك، لوحة ألوان وخط، وصفحة على لينك تبعته لناسك. مجانًا، وفي دقيقة.</p>
+  </section>
+
+  <div class="gen">
+    <form class="panel" id="form" novalidate>
+      <div class="field">
+        <label for="name">اسم النشاط</label>
+        <input type="text" id="name" name="name" maxlength="40" placeholder="مثال: قهوة البلد" autocomplete="off" required>
+      </div>
+      <div class="field">
+        <label for="category">نوع النشاط</label>
+        <select id="category" name="category"></select>
+      </div>
+      <div class="field">
+        <label for="city">المحافظة</label>
+        <select id="city" name="city"></select>
+      </div>
+      <div class="field">
+        <label for="phone">واتساب <span class="hint">(اختياري، يظهر زرار في صفحتك)</span></label>
+        <input type="text" id="phone" name="phone" inputmode="tel" maxlength="20" placeholder="01xxxxxxxxx" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="description">سطر واحد عن النشاط <span class="hint">(اختياري)</span></label>
+        <textarea id="description" name="description" maxlength="120" placeholder="مثال: قهوة سوداء وحلويات بيتي، من ٨ الصبح."></textarea>
+      </div>
+      <div class="field">
+        <button class="btn btn-primary" id="save" type="submit">اعمل الصفحة</button>
+      </div>
+      <div class="field" id="err" style="display:none;color:#A02A1F;font-size:13.5px"></div>
+    </form>
+
+    <section class="preview">
+      <div class="stage" id="stage">
+        <div class="stage-head">
+          <div class="stage-mark" id="stageMark"></div>
+          <div class="stage-meta" id="stageMeta"></div>
+        </div>
+        <div class="stage-name" id="stageName"></div>
+        <div class="stage-foot">
+          <div class="swatches" id="stageSwatches"></div>
+          <div class="stage-meta" id="stageMeta2"></div>
+        </div>
+      </div>
+
+      <div class="locks" id="locks"></div>
+
+      <div class="shuffles">
+        <button class="chip" data-shuffle="mark" type="button">علامة تانية</button>
+        <button class="chip" data-shuffle="palette" type="button">ألوان تانية</button>
+        <button class="chip" data-shuffle="pair" type="button">خط تاني</button>
+        <button class="chip" data-shuffle="all" type="button">شكل تاني</button>
+      </div>
+
+      <p class="notice"><b>بصراحة:</b> اللي بتشوفه نقطة بداية مولّدة من حروف اسمك، مش تصميم مخصوص. جاهزة تبدأ بيها، ولو عايز هوية على مقاسك بالظبط كلّمني.</p>
+
+      <div class="result" id="result">
+        <div class="card">
+          <strong>صفحتك جاهزة</strong>
+          <div class="linkrow">
+            <input type="text" id="shareUrl" readonly>
+            <button class="btn btn-ghost tiny" id="copy" type="button">انسخ</button>
+          </div>
+          <div class="row">
+            <a class="btn btn-primary" id="openPage" href="#" target="_blank" rel="noopener" style="width:auto">افتح الصفحة</a>
+            <button class="btn btn-ghost" id="dlPng" type="button">نزّل اللوجو PNG</button>
+            <a class="btn btn-ghost" id="waShare" href="#" target="_blank" rel="noopener">ابعتها واتساب</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="how">
+    <h2>أمثلة اتعملت بالأداة</h2>
+    <div class="ex-grid" id="exGrid"></div>
+  </section>
+
+  <section class="how">
+    <h2>بيحصل إيه بالظبط</h2>
+    <div class="steps">
+      <div class="step"><b>١. بنقرا اسمك</b><p>بناخد أول حرف من اسم النشاط ونبنيه على شبكة هندسية، في خمس constructions مختلفة: مليان، إطار، مقسوم، حرف وشرطة، وأول حرفين متوصلين.</p></div>
+      <div class="step"><b>٢. بنختار اللي يليق</b><p>لوحة ألوان وخط من مجموعات متظبطة لنوع نشاطك، مش اختيار عشوائي. كل تركيبة معروضة اتشاف قبل كده.</p></div>
+      <div class="step"><b>٣. بتطلع صفحة</b><p>الاسم والعلامة والألوان بيبقوا صفحة على لينك، وتنزّل اللوجو صورة بخلفية شفافة.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="shell">
+    <span>بَصْمة — أداة من محمود المليجي.</span>
+    <a href="#" id="waFoot" target="_blank" rel="noopener">لو عايز موقع كامل لنشاطك، كلّمني.</a>
+  </div>
+</footer>
+
+<script type="module" src="/js/app.js"></script>
+</body>
+</html>
